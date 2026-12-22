@@ -24,7 +24,7 @@ export default function SourcingPage() {
   const go = () => router.push(`/sourcing/new?run=1&q=${encodeURIComponent(q.trim())}`);
   const prices = [...s.offers].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)).slice(0, 7);
   return <div className="space-y-4">
-    <PageHeader className="mb-0" title="Material Sourcing" description="Find suitable materials and compare total landed cost across suppliers" actions={<Button size="sm" asChild><Link href="/sourcing/new"><PackageSearch /> New sourcing request</Link></Button>} />
+    <PageHeader className="mb-4" title="Material Sourcing" description="Find suitable materials and compare total landed cost across suppliers" actions={<Button size="sm" asChild><Link href="/sourcing/new"><PackageSearch /> New sourcing request</Link></Button>} />
     <Tabs value={tab} onValueChange={setTab}><TabsList><TabsTrigger value="workspace">Workspace</TabsTrigger><TabsTrigger value="requests">Requests ({s.sourcing.length})</TabsTrigger><TabsTrigger value="quotes">Supplier quotations ({review.length} to review)</TabsTrigger><TabsTrigger value="rfqs">RFQs ({s.rfqs.length})</TabsTrigger></TabsList>
       <TabsContent value="workspace" className="space-y-4">
         <Card className="border-accent-brand/30 p-5"><form onSubmit={(e) => { e.preventDefault(); if (q.trim()) go(); }}>

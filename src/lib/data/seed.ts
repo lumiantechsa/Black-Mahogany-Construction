@@ -151,7 +151,7 @@ export function buildSeed(now: Date): DataState {
       nextAction: { New: "Run AI enquiry analysis", "Under review": "Decide whether a site visit is needed", "Awaiting information": "Follow up with the customer for missing details", "Site visit scheduled": "Complete the site assessment", Estimating: "Complete the estimate", Quoted: "Follow up on the quotation", Won: "Project under way", Lost: "Closed" }[status], notes: [], archived: false, unread: status === "New", ...extra,
     };
     enquiries.push(e);
-    log(daysAgo, "system", `Enquiry received by ${e.source.toLowerCase()}: ${e.title}`, [ref("enquiry", e.id), ref("customer", c.id)], "create");
+    log(daysAgo, "system", e.source === "Manual" ? `Enquiry recorded by staff: ${e.title}` : `Enquiry received by ${e.source === "WhatsApp" ? e.source : e.source.toLowerCase()}: ${e.title}`, [ref("enquiry", e.id), ref("customer", c.id)], "create");
     return e;
   };
 

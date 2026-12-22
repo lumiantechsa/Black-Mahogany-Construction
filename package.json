@@ -10,7 +10,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off"
+    "test:e2e": "playwright test --trace off",
+    "seed": "tsx scripts/seed.ts"
   },
   "engines": {
     "node": ">=20.9"
@@ -52,6 +53,7 @@
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4.3.3",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"
   }

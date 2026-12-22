@@ -19,8 +19,8 @@ export default defineConfig({
   testDir: "./tests/e2e",
   timeout: 90_000,
   expect: { timeout: 10_000 },
-  fullyParallel: false,
-  workers: 1,
+  fullyParallel: true,
+  workers: 4,
   retries: 0,
   reporter: [["list"]],
   use: {
@@ -28,7 +28,11 @@ export default defineConfig({
     timezoneId: "Africa/Johannesburg",
     locale: "en-ZA",
     trace: "off",
+    actionTimeout: 10_000,
+    navigationTimeout: 20_000,
     screenshot: "only-on-failure",
+    // Set E2E_CHROMIUM to use an installed Chromium instead of the one Playwright downloads.
+    launchOptions: process.env.E2E_CHROMIUM ? { executablePath: process.env.E2E_CHROMIUM } : {},
   },
   projects: [
     { name: "desktop-1440", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } }, testIgnore: /mobile\.spec/ },
@@ -49,7 +53,7 @@ export default defineConfig({
             url: `${baseURL}/login`,
             timeout: 240_000,
             reuseExistingServer: true,
-            env: { OPENAI_API_KEY: "e2e-test-key", OPENAI_BASE_URL: `http://127.0.0.1:${MOCK_PORT}/v1`, OPENAI_MODEL: "mock-model" },
+            env: { OPENAI_API_KEY: "e2e-test-key", OPENAI_BASE_URL: `http://127.0.0.1:${MOCK_PORT}/v1`, OPENAI_MODEL: "mock-model", AI_RATE_LIMIT_PER_MINUTE: "1000" },
           },
         ]),
   ],

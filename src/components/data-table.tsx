@@ -50,7 +50,7 @@ export function DataTable<T extends { id: string }>({ rows, columns, search, sea
         <Table>
           <THead><TR>{columns.map((c) => (
             <TH key={c.key} className={cn("first:pl-4 last:pr-4", c.right && "text-right", c.className)} aria-sort={sort?.key === c.key ? (sort.desc ? "descending" : "ascending") : undefined}>
-              {c.sort ? <button className={cn("inline-flex cursor-pointer items-center gap-1 uppercase tracking-wide hover:text-slate-800", c.right && "flex-row-reverse")} onClick={() => setSort(sort?.key === c.key ? { key: c.key, desc: !sort.desc } : { key: c.key })}>{c.header}{sort?.key === c.key ? (sort.desc ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />) : <ChevronsUpDown className="size-3 opacity-40" />}</button> : c.header}
+              {c.sort ? <button className={cn("inline-flex cursor-pointer items-center gap-1 align-middle uppercase tracking-wide hover:text-slate-800")} onClick={() => setSort(sort?.key === c.key ? { key: c.key, desc: !sort.desc } : { key: c.key })}>{c.header}{sort?.key === c.key ? (sort.desc ? <ArrowDown className="size-3" /> : <ArrowUp className="size-3" />) : <ChevronsUpDown className="size-3 opacity-40" />}</button> : c.header}
             </TH>))}</TR></THead>
           <TBody>
             {view.slice(p * pageSize, (p + 1) * pageSize).map((r) => (

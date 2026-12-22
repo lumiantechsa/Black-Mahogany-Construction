@@ -12,7 +12,7 @@ import { DataTable, Two } from "@/components/data-table";
 import { useTab } from "@/components/record";
 import { Button } from "@/components/ui/primitives";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger, Segmented } from "@/components/ui/overlays";
-import { DemoTag, EmployeeAvatar, PageHeader, PriorityBadge, SourceLabel, StatusBadge } from "@/components/shared";
+import { EmployeeAvatar, PageHeader, PriorityBadge, SourceLabel, StatusBadge } from "@/components/shared";
 import { cn, fmtRelative } from "@/lib/utils";
 
 const INCOMING: { label: string; input: EnquiryInput }[] = [
@@ -36,9 +36,9 @@ export default function EnquiriesPage() {
       rowClass={(e) => (e.unread ? "bg-accent-brand/[0.04]" : undefined)}
       columns={[
         { key: "title", header: "Enquiry", cell: (e) => <div className="flex items-center gap-2"><span className={cn("size-1.5 shrink-0 rounded-full", e.unread ? "bg-accent-brand" : "bg-transparent")} /><Two a={e.title} b={`${e.ref} · ${cust(e)?.name}${cust(e)?.company ? `, ${cust(e)?.company}` : ""}`} /></div>, sort: (e) => e.title, csv: (e) => `${e.ref} ${e.title}` },
-        { key: "source", header: "Source", cell: (e) => <span className="flex items-center gap-1.5"><SourceLabel source={e.source} />{e.source !== "Manual" && <DemoTag />}</span>, csv: (e) => e.source },
+        { key: "source", header: "Source", cell: (e) => <SourceLabel source={e.source} />, csv: (e) => e.source },
         { key: "type", header: "Project type", cell: (e) => e.projectType, csv: (e) => e.projectType }, { key: "status", header: "Status", cell: (e) => <StatusBadge status={e.status} />, sort: (e) => ENQUIRY_STATUSES.indexOf(e.status), csv: (e) => e.status },
-        { key: "next", header: "Next action", cell: (e) => <span className="text-xs text-slate-600">{e.nextAction}</span>, csv: (e) => e.nextAction }, { key: "priority", header: "Priority", cell: (e) => <PriorityBadge priority={e.priority} />, sort: (e) => PRIORITIES.indexOf(e.priority), csv: (e) => e.priority },
+        { key: "next", header: "Next action", cell: (e) => <span className="block min-w-[130px] text-xs text-slate-600">{e.nextAction}</span>, csv: (e) => e.nextAction }, { key: "priority", header: "Priority", cell: (e) => <PriorityBadge priority={e.priority} />, sort: (e) => PRIORITIES.indexOf(e.priority), csv: (e) => e.priority },
         { key: "assigned", header: "Assigned", cell: (e) => <EmployeeAvatar id={e.assignedId} /> }, { key: "received", header: "Received", cell: (e) => <span className="whitespace-nowrap text-xs text-muted">{fmtRelative(e.receivedAt)}</span>, sort: (e) => e.receivedAt, csv: (e) => e.receivedAt.slice(0, 10) },
       ]} /></div>;
 }

@@ -14,6 +14,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuLabel,
 import { Avatar } from "@/components/shared";
 import { cn, fmtRelative } from "@/lib/utils";
 import { toast } from "sonner";
+import { ASSISTANTS } from "@/lib/data/assistants";
+import type { AssistantKey } from "@/lib/types";
 
 function useBreadcrumbs() {
   const pathname = usePathname();
@@ -26,7 +28,8 @@ function useBreadcrumbs() {
     if (!id) return undefined;
     for (const list of [s.enquiries, s.quotations, s.projects, s.visits, s.sourcing, s.procurement, s.orders]) { const x = (list as { id: string; ref: string }[]).find((r) => r.id === key); if (x) return x.ref; }
     for (const list of [s.customers, s.suppliers, s.materials]) { const x = (list as { id: string; name: string }[]).find((r) => r.id === key); if (x) return x.name; }
-    return id === "new" ? "New" : "Details";
+    if (parts[0] === "assistants") return ASSISTANTS[id as AssistantKey]?.name ?? (id === "receptionist" ? "Visual AI receptionist" : id === "documents" ? "AI Document Assistant" : "Not found");
+    return id === "new" ? "New" : "Not found";
   });
   const crumbs: { label: string; href?: string }[] = [];
   if (mod) crumbs.push({ label: mod.label, href: mod.href });
@@ -91,7 +94,7 @@ export function Topbar() {
           data-testid="global-search"
         >
           <Search className="size-4" />
-          <span className="hidden sm:inline">Search materials, suppliers, projects…</span>
+          <span className="hidden min-w-0 flex-1 truncate text-left sm:inline">Search records</span>
           <kbd className="ml-auto hidden rounded border border-border bg-white px-1 text-[10px] text-slate-500 lg:inline">⌘K</kbd>
         </button>
 

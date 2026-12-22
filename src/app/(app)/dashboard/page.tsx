@@ -33,22 +33,22 @@ export default function DashboardPage() {
   const kpis: [ModuleKey, React.ReactElement][] = [
     ["enquiries", <Kpi key="a" label="New enquiries" value={m.newEnquiries} sub={`${m.openEnquiries} open`} href="/enquiries?status=New" icon={Inbox} testId="kpi-enquiries" />],
     ["sourcing", <Kpi key="b" label="Active sourcing requests" value={m.activeSourcing} sub="In progress" href="/sourcing?tab=requests" icon={PackageSearch} testId="kpi-sourcing" />],
-    ["sourcing", <Kpi key="c" label="Supplier quotations to review" value={m.supplierQuotesToReview} sub="Awaiting review" href="/sourcing?tab=quotes" icon={ReceiptText} tone={m.supplierQuotesToReview ? "warn" : undefined} />],
+    ["sourcing", <Kpi key="c" label="Supplier quotes to review" value={m.supplierQuotesToReview} sub="Awaiting review" href="/sourcing?tab=quotes" icon={ReceiptText} tone={m.supplierQuotesToReview ? "warn" : undefined} />],
     ["sourcing", <Kpi key="d" label="Potential savings" value={randCompact(m.potentialSavings)} sub="Against average suitable offer" href="/reports?tab=sourcing" icon={PiggyBank} tone="good" testId="kpi-savings" />],
     ["procurement", <Kpi key="e" label="Outstanding purchase orders" value={m.outstandingOrders} sub={`${randCompact(m.outstandingOrderValue)} not yet received`} href="/procurement?tab=orders&view=open" icon={Truck} />],
-    ["procurement", <Kpi key="f" label="Estimated procurement expenditure" value={randCompact(m.procurementCommitted)} sub="Open requests and orders" href="/procurement?tab=spend" icon={ShoppingCart} />],
+    ["procurement", <Kpi key="f" label="Procurement expenditure" value={randCompact(m.procurementCommitted)} sub="Open requests and orders" href="/procurement?tab=spend" icon={ShoppingCart} />],
     ["site-visits", <Kpi key="g" label="Upcoming site visits" value={m.upcomingVisits} sub="Scheduled or approved" href="/site-visits" icon={MapPin} />],
     ["site-visits", <Kpi key="h" label="Visits awaiting payment" value={m.visitsAwaitingPayment} sub="Fee not yet received" href="/site-visits?payment=pending" icon={Banknote} tone={m.visitsAwaitingPayment ? "warn" : undefined} />],
     ["quotations", <Kpi key="i" label="Estimates in progress" value={m.estimatesInProgress} sub="Draft" href="/quotations?status=Draft" icon={ClipboardList} />],
-    ["quotations", <Kpi key="j" label="Quotations awaiting approval" value={m.awaitingApproval} sub="Internal approval" href="/quotations?status=Awaiting%20approval" icon={FileCheck2} tone={m.awaitingApproval ? "warn" : undefined} />],
+    ["quotations", <Kpi key="j" label="Quotations to approve" value={m.awaitingApproval} sub="Internal approval" href="/quotations?status=Awaiting%20approval" icon={FileCheck2} tone={m.awaitingApproval ? "warn" : undefined} />],
     ["quotations", <Kpi key="k" label="Outstanding quotations" value={m.outstandingQuotes} sub={viewFinance ? `${randCompact(m.outstandingValue)} with customers` : "With customers"} href="/quotations?status=Sent" icon={FileText} />],
     ["projects", <Kpi key="l" label="Active projects" value={m.activeProjects} sub={viewFinance ? `${randCompact(m.confirmedValue)} confirmed value` : "Under way"} href="/projects" icon={FolderKanban} testId="kpi-projects" />],
-    ["projects", <Kpi key="m" label="Projects needing attention" value={m.attention} sub="Cost, time or delivery" href="/projects?view=attention" icon={AlertTriangle} tone={m.attention ? "bad" : undefined} />],
+    ["projects", <Kpi key="m" label="Projects to review" value={m.attention} sub="Cost, time or delivery" href="/projects?view=attention" icon={AlertTriangle} tone={m.attention ? "bad" : undefined} />],
     ...(viewFinance ? [["quotations", <Kpi key="n" label="Pipeline value" value={randCompact(m.pipelineValue)} sub="Draft to sent, excl. VAT" href="/reports?tab=sales" icon={Wallet} />] as [ModuleKey, React.ReactElement]] : []),
   ];
   return (
     <div className="space-y-5" data-testid="dashboard">
-      <PageHeader title={`${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${user?.name.split(" ")[0]}`} description={`${now.toLocaleDateString("en-ZA", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} · ${FOCUS[role]}`} className="mb-0" actions={<>
+      <PageHeader title={`${h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening"}, ${user?.name.split(" ")[0]}`} description={`${now.toLocaleDateString("en-ZA", { weekday: "long", day: "2-digit", month: "long", year: "numeric" })} · ${FOCUS[role]}`} className="mb-4" actions={<>
         {can("enquiries") && <Button variant="outline" size="sm" onClick={() => openModal("enquiry")}><Plus /> New enquiry</Button>}
         {can("sourcing") && <Button size="sm" asChild><Link href="/sourcing"><PackageSearch /> Source materials</Link></Button>}</>} />
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-7" data-testid="kpis">{kpis.filter(([k]) => can(k)).map(([, k]) => k)}</div>

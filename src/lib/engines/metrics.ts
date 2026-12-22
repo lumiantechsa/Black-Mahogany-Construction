@@ -15,8 +15,8 @@ export function projectFinance(p: Project) {
   const actual = cents(sum(p.expenses, (e) => e.amount));
   const cat = (c: string) => ({ budget: p.budget.find((b) => b.category === c)?.amount ?? 0, actual: cents(sum(p.expenses.filter((e) => e.category === c), (e) => e.amount)) });
   const categories = [...new Set([...p.budget.map((b) => b.category), ...p.expenses.map((e) => e.category)])].map((c) => ({ category: c, ...cat(c) }));
-  // Forecast: remaining budget is spent at the rate seen so far; before 15% progress the budget is used.
-  const forecast = p.status === "Completed" ? actual : p.progress >= 15 ? cents(actual + (budget - (p.budget.find((b) => b.category === "Contingency")?.amount ?? 0)) * (1 - p.progress / 100)) : budget;
+  // Forecast: materials at the higher of budget and actual cost (they are bought early); other categories at actual cost plus the budget for work not yet done.
+  const forecast = p.status === "Completed" ? actual : cents(sum(categories, (c) => (c.category === "Contingency" ? c.actual : c.category === "Materials" ? Math.max(c.budget, c.actual) : c.actual + c.budget * (1 - p.progress / 100))));
   const claimed = cents(sum(p.claims, (c) => c.amount));
   const profit = cents(p.value - forecast);
   const materials = cat("Materials");
